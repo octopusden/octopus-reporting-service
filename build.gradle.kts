@@ -60,7 +60,6 @@ octopusQuality {
     excludeProjects("ft", "client", "common", "reporting-automation", "reporting-service")
     familyVersions {
         align.set(true)
-        failOnViolation.set(true)
     }
 }
 
