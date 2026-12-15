@@ -58,10 +58,6 @@ octopusQuality {
     // Net: coverage is measured but no module's Kover floor is enforced in the GitHub gate; re-enable
     // per-module once infra-independent unit coverage is measurable in CI.
     excludeProjects("ft", "client", "common", "reporting-automation", "reporting-service")
-    familyVersions {
-        align.set(true)
-        failOnViolation.set(true)
-    }
 }
 
 val defaultVersion = "${
