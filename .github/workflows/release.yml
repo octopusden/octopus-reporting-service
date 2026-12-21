@@ -6,17 +6,18 @@ on:
 
 jobs:
   build:
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.2.0
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.7.0
     permissions:
       contents: write
       packages: write
     with:
       flow-type: hybrid
+      register-release-immediately: true
       java-version: '21'
       commit-hash: ${{ github.event.client_payload.commit }}
       build-version: ${{ github.event.client_payload.project_version }}
-      # Central refuses a version it already holds, so a half-published release can only be
-      # finished by resuming — never by re-dispatching.
+      # If Central already serves the version, retry the same commit and version with an
+      # empty deployment ID. The workflow verifies the commit in each published POM.
       resume-deployment-id: ${{ github.event.client_payload.resume_deployment_id }}
       docker-image: reporting-service
       skip-extra-tasks: ft
