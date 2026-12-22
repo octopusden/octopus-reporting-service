@@ -18,12 +18,26 @@ jobs:
   security:
     uses: ./.github/workflows/security.yml
 
+  registration:
+    name: Release registration test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release, smoke and legacy registration paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ruby .github/test/release_registration.rb
+
   gate-merge:
     name: gate/merge
     if: ${{ always() }}
-    needs: [build, quality, security]
+    needs: [build, quality, security, registration]
     runs-on: ubuntu-latest
     steps:
-      - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.0.2
+      - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.7.0
         with:
           needs: ${{ toJson(needs) }}
