@@ -42,7 +42,7 @@ jobs:
   build:
     needs: route
     if: needs.route.outputs.legacy == 'true'
-    uses: octopusden/octopus-base/.github/workflows/common-check-and-register-release.yml@v3.7.0
+    uses: octopusden/octopus-base/.github/workflows/common-check-and-register-release.yml@v3.7.1
     with:
       # Gates registration on the released version being genuinely resolvable on Maven Central.
       # Points at `client`, a published library: the reporting-service jar is no longer published

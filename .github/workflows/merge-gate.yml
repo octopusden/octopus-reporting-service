@@ -38,6 +38,6 @@ jobs:
     needs: [build, quality, security, registration]
     runs-on: ubuntu-latest
     steps:
-      - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.7.0
+      - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.7.1
         with:
           needs: ${{ toJson(needs) }}
